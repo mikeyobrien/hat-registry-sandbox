@@ -1,0 +1,3 @@
+name: autoresearch
+entry_event: work.start
+description: Advanced multi-backend autoresearch workflow

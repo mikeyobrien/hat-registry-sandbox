@@ -1,0 +1,23 @@
+name: Advanced Multi-Backend Autoresearch
+slug: advanced-multi-backend-autoresearch
+version: 1.3.0
+summary: Multi-hat research workflow with separate scout, synthesis, critique, edit, and finalize stages.
+description: |
+  A more advanced research collection for users who want explicit orchestration.
+authors:
+  - name: Ralph Community
+license: MIT
+ralph_version_range: ">=2.8.0 <3.0.0"
+required_backends:
+  - gemini
+  - claude
+entry_presets:
+  - autoresearch
+visibility: public
+trust:
+  experimental: true
+  uses_hooks: true
+  uses_worktrees: false
+  requires_telegram: false
+  requires_claude_code: false
+  multi_backend: true
