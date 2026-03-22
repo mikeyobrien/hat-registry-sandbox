@@ -1,0 +1,3 @@
+name: strict-code-review
+entry_event: work.start
+description: Stricter fork of the starter review workflow
