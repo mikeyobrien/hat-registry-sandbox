@@ -1,0 +1,22 @@
+name: Starter Code Review
+slug: starter-code-review
+version: 1.2.0
+summary: Minimal planner-builder-critic-finalizer workflow for shipping reviewable code changes.
+description: |
+  A calm starter workflow for code review and implementation loops.
+authors:
+  - name: Mikey O'Brien
+license: MIT
+ralph_version_range: ">=2.8.0 <3.0.0"
+required_backends:
+  - claude
+entry_presets:
+  - code-review
+visibility: public
+trust:
+  experimental: false
+  uses_hooks: false
+  uses_worktrees: false
+  requires_telegram: false
+  requires_claude_code: false
+  multi_backend: false

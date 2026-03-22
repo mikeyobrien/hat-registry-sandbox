@@ -1,0 +1,176 @@
+[
+  {
+    "slug": "starter-code-review",
+    "name": "Starter Code Review",
+    "summary": "A calm planner → builder → critic → finalizer workflow for shipping reviewable code changes.",
+    "description": "Starter Code Review is the best first hat pack for teams who want a practical Ralph workflow without falling off the complexity cliff.",
+    "category": "Software Development",
+    "tags": ["code-review", "starter", "review-qa"],
+    "complexity": "Beginner",
+    "requiredBackends": ["claude"],
+    "entryPresets": ["code-review"],
+    "trustFlags": ["Maintainer verified", "Source verified"],
+    "maintainers": [{"name": "Mikey O'Brien", "verified": true}],
+    "workflowHint": "4 hats · planner → builder → critic → finalizer",
+    "version": "1.2.0",
+    "updatedAt": "2026-03-21",
+    "source": {
+      "repoUrl": "https://github.com/mikeyobrien/hat-registry-sandbox",
+      "license": "MIT",
+      "sourceRefType": "tag",
+      "sourceRef": "v1.2.0",
+      "sourceUrl": "https://github.com/mikeyobrien/hat-registry-sandbox/tree/v1.2.0/collections/starter-code-review",
+      "manifestPath": "collections/starter-code-review/collection.yaml",
+      "manifestUrl": "https://github.com/mikeyobrien/hat-registry-sandbox/blob/v1.2.0/collections/starter-code-review/collection.yaml",
+      "docsUrl": "https://github.com/mikeyobrien/hat-registry-sandbox/blob/v1.2.0/collections/starter-code-review/README.md",
+      "artifactUrl": "https://github.com/mikeyobrien/hat-registry-sandbox/archive/refs/tags/v1.2.0.tar.gz",
+      "verified": true
+    },
+    "lineage": {"preserved": false},
+    "useCases": ["Pull request review", "spec-to-code", "small team workflows"],
+    "hats": [
+      {"id": "planner", "label": "Planner", "summary": "Decomposes work and emits the build request.", "subscriptions": ["work.start"], "publishes": ["build.request"]},
+      {"id": "builder", "label": "Builder", "summary": "Implements the requested change and hands off for review.", "subscriptions": ["build.request", "fix.request"], "publishes": ["review.request"]},
+      {"id": "critic", "label": "Critic", "summary": "Reviews the build and decides whether it should be fixed or finalized.", "subscriptions": ["review.request"], "publishes": ["fix.request", "finalize.request"]},
+      {"id": "finalizer", "label": "Finalizer", "summary": "Packages the final result and completes the loop.", "subscriptions": ["finalize.request"], "publishes": ["LOOP_COMPLETE"]}
+    ],
+    "edges": [
+      {"from": "entry", "to": "planner", "event": "work.start"},
+      {"from": "planner", "to": "builder", "event": "build.request"},
+      {"from": "builder", "to": "critic", "event": "review.request"},
+      {"from": "critic", "to": "builder", "event": "fix.request", "note": "repair path"},
+      {"from": "critic", "to": "finalizer", "event": "finalize.request", "note": "happy path"},
+      {"from": "finalizer", "to": "complete", "event": "LOOP_COMPLETE"}
+    ],
+    "files": [
+      {"path": "collection.yaml", "kind": "yaml"},
+      {"path": "README.md", "kind": "markdown"},
+      {"path": "hats/planner.md", "kind": "markdown"},
+      {"path": "hats/builder.md", "kind": "markdown"},
+      {"path": "hats/critic.md", "kind": "markdown"},
+      {"path": "hats/finalizer.md", "kind": "markdown"},
+      {"path": "presets/code-review.yaml", "kind": "yaml"}
+    ],
+    "versions": [
+      {"version": "1.2.0", "publishedAt": "2026-03-21", "summary": "Adds stricter critic handoff copy and beginner-friendly docs."}
+    ]
+  },
+  {
+    "slug": "advanced-multi-backend-autoresearch",
+    "name": "Advanced Multi-Backend Autoresearch",
+    "summary": "A multi-hat research loop that splits gathering, synthesis, critique, and finalization across multiple backend roles.",
+    "description": "Advanced Multi-Backend Autoresearch is for operators who want explicit research orchestration rather than one-shot prompting.",
+    "category": "Research",
+    "tags": ["research", "autoresearch", "multi-backend"],
+    "complexity": "Advanced",
+    "requiredBackends": ["gemini", "claude"],
+    "entryPresets": ["autoresearch"],
+    "trustFlags": ["Multi-backend", "Uses hooks", "Experimental", "Source verified"],
+    "maintainers": [{"name": "Ralph Community"}],
+    "workflowHint": "5 hats · scout → synthesizer → critic → editor → finalizer",
+    "version": "1.3.0",
+    "updatedAt": "2026-03-21",
+    "source": {
+      "repoUrl": "https://github.com/mikeyobrien/hat-registry-sandbox",
+      "license": "MIT",
+      "sourceRefType": "tag",
+      "sourceRef": "v1.3.0",
+      "sourceUrl": "https://github.com/mikeyobrien/hat-registry-sandbox/tree/v1.3.0/collections/advanced-multi-backend-autoresearch",
+      "manifestPath": "collections/advanced-multi-backend-autoresearch/collection.yaml",
+      "manifestUrl": "https://github.com/mikeyobrien/hat-registry-sandbox/blob/v1.3.0/collections/advanced-multi-backend-autoresearch/collection.yaml",
+      "docsUrl": "https://github.com/mikeyobrien/hat-registry-sandbox/blob/v1.3.0/collections/advanced-multi-backend-autoresearch/README.md",
+      "artifactUrl": "https://github.com/mikeyobrien/hat-registry-sandbox/archive/refs/tags/v1.3.0.tar.gz",
+      "verified": true
+    },
+    "lineage": {"preserved": false},
+    "useCases": ["Autoresearch", "literature synthesis", "benchmark scouting"],
+    "hats": [
+      {"id": "scout", "label": "Scout", "summary": "Finds candidate sources and emits a synthesis request.", "subscriptions": ["work.start"], "publishes": ["synthesize.request"], "backend": "gemini"},
+      {"id": "synth", "label": "Synthesizer", "summary": "Builds the first coherent synthesis pass.", "subscriptions": ["synthesize.request"], "publishes": ["critique.request"], "backend": "claude"},
+      {"id": "critic", "label": "Critic", "summary": "Looks for gaps, unsupported claims, and weak evidence.", "subscriptions": ["critique.request"], "publishes": ["edit.request", "complete.request"]},
+      {"id": "editor", "label": "Editor", "summary": "Repairs gaps identified by critique and re-enters the loop.", "subscriptions": ["edit.request"], "publishes": ["critique.request"]},
+      {"id": "finalizer", "label": "Finalizer", "summary": "Packages the final report.", "subscriptions": ["complete.request"], "publishes": ["LOOP_COMPLETE"]}
+    ],
+    "edges": [
+      {"from": "entry", "to": "scout", "event": "work.start"},
+      {"from": "scout", "to": "synth", "event": "synthesize.request"},
+      {"from": "synth", "to": "critic", "event": "critique.request"},
+      {"from": "critic", "to": "editor", "event": "edit.request", "note": "repair branch"},
+      {"from": "editor", "to": "critic", "event": "critique.request", "note": "return after edits"},
+      {"from": "critic", "to": "finalizer", "event": "complete.request", "note": "accept synthesis"},
+      {"from": "finalizer", "to": "complete", "event": "LOOP_COMPLETE"}
+    ],
+    "files": [
+      {"path": "collection.yaml", "kind": "yaml"},
+      {"path": "README.md", "kind": "markdown"},
+      {"path": "hats/scout.md", "kind": "markdown"},
+      {"path": "hats/synthesizer.md", "kind": "markdown"},
+      {"path": "hats/critic.md", "kind": "markdown"},
+      {"path": "hats/editor.md", "kind": "markdown"},
+      {"path": "hats/finalizer.md", "kind": "markdown"},
+      {"path": "presets/autoresearch.yaml", "kind": "yaml"}
+    ],
+    "versions": [
+      {"version": "1.3.0", "publishedAt": "2026-03-21", "summary": "Adds clearer critique/edit routing."}
+    ]
+  },
+  {
+    "slug": "mikey-code-review-plus",
+    "name": "Mikey Code Review Plus",
+    "summary": "A fork of Starter Code Review with a sharper critic and stronger final handoff standards.",
+    "description": "This fork keeps the starter pack’s clean mental model but pushes harder on review quality and finalization clarity.",
+    "category": "Software Development",
+    "tags": ["code-review", "fork", "quality-gates"],
+    "complexity": "Intermediate",
+    "requiredBackends": ["claude"],
+    "entryPresets": ["strict-code-review"],
+    "trustFlags": ["Forked", "Maintainer verified", "Source verified", "Lineage preserved"],
+    "maintainers": [{"name": "Mikey O'Brien", "verified": true}],
+    "workflowHint": "4 hats · planner → builder → critic+gates → finalizer",
+    "version": "0.1.0",
+    "updatedAt": "2026-03-21",
+    "source": {
+      "repoUrl": "https://github.com/mikeyobrien/hat-registry-sandbox",
+      "license": "MIT",
+      "sourceRefType": "tag",
+      "sourceRef": "v0.1.0",
+      "sourceUrl": "https://github.com/mikeyobrien/hat-registry-sandbox/tree/v0.1.0/collections/mikey-code-review-plus",
+      "manifestPath": "collections/mikey-code-review-plus/collection.yaml",
+      "manifestUrl": "https://github.com/mikeyobrien/hat-registry-sandbox/blob/v0.1.0/collections/mikey-code-review-plus/collection.yaml",
+      "docsUrl": "https://github.com/mikeyobrien/hat-registry-sandbox/blob/v0.1.0/collections/mikey-code-review-plus/README.md",
+      "artifactUrl": "https://github.com/mikeyobrien/hat-registry-sandbox/archive/refs/tags/v0.1.0.tar.gz",
+      "verified": true
+    },
+    "lineage": {
+      "preserved": true,
+      "forkOf": {"slug": "starter-code-review", "name": "Starter Code Review", "version": "1.2.0"}
+    },
+    "useCases": ["Stricter code review", "quality-gated handoff"],
+    "hats": [
+      {"id": "planner", "label": "Planner", "summary": "Creates a tighter review plan up front.", "subscriptions": ["work.start"], "publishes": ["build.request"]},
+      {"id": "builder", "label": "Builder", "summary": "Implements with a stronger expectation of review evidence.", "subscriptions": ["build.request", "fix.request"], "publishes": ["review.request"]},
+      {"id": "critic", "label": "Critic+", "summary": "Requires stronger evidence before finalization.", "subscriptions": ["review.request"], "publishes": ["fix.request", "finalize.request"]},
+      {"id": "finalizer", "label": "Finalizer", "summary": "Produces a stricter final handoff.", "subscriptions": ["finalize.request"], "publishes": ["LOOP_COMPLETE"]}
+    ],
+    "edges": [
+      {"from": "entry", "to": "planner", "event": "work.start"},
+      {"from": "planner", "to": "builder", "event": "build.request"},
+      {"from": "builder", "to": "critic", "event": "review.request"},
+      {"from": "critic", "to": "builder", "event": "fix.request", "note": "quality gate failed"},
+      {"from": "critic", "to": "finalizer", "event": "finalize.request", "note": "quality gate passed"},
+      {"from": "finalizer", "to": "complete", "event": "LOOP_COMPLETE"}
+    ],
+    "files": [
+      {"path": "collection.yaml", "kind": "yaml"},
+      {"path": "README.md", "kind": "markdown"},
+      {"path": "hats/planner.md", "kind": "markdown"},
+      {"path": "hats/builder.md", "kind": "markdown"},
+      {"path": "hats/critic-plus.md", "kind": "markdown"},
+      {"path": "hats/finalizer.md", "kind": "markdown"},
+      {"path": "presets/strict-code-review.yaml", "kind": "yaml"}
+    ],
+    "versions": [
+      {"version": "0.1.0", "publishedAt": "2026-03-21", "summary": "Initial fork release with stronger review gates."}
+    ]
+  }
+]
